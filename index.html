@@ -1,0 +1,939 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>盐城湿地保护 - 大学生社会实践项目</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E88E5', // 主色调：蓝色（代表水与天空）
+                        secondary: '#43A047', // 辅助色：绿色（代表自然与生命）
+                        accent: '#FFB74D', // 强调色：橙色（代表活力与热情）
+                        dark: '#1A237E', // 深色：深蓝（用于重要文字）
+                        light: '#E3F2FD', // 浅色：淡蓝（用于背景）
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            }
+            .transition-transform {
+                transition-property: transform;
+                transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+                transition-duration: 300ms;
+            }
+            .scroll-smooth {
+                scroll-behavior: smooth;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800 scroll-smooth">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <i class="fa fa-leaf text-secondary text-2xl"></i>
+                <span class="text-xl font-bold text-dark">湿地守护者</span>
+            </a>
+            
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#overview" class="font-medium hover:text-primary transition-colors">保护区概况</a>
+                <a href="#crane" class="font-medium hover:text-primary transition-colors">丹顶鹤科普</a>
+                <a href="#project" class="font-medium hover:text-primary transition-colors">实践项目</a>
+                <a href="#actions" class="font-medium hover:text-primary transition-colors">保护行动</a>
+                <a href="#participate" class="font-medium hover:text-primary transition-colors">公众参与</a>
+                <a href="#faq" class="font-medium hover:text-primary transition-colors">智能问答</a>
+            </nav>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg absolute w-full">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="#overview" class="font-medium hover:text-primary transition-colors py-2">保护区概况</a>
+                <a href="#crane" class="font-medium hover:text-primary transition-colors py-2">丹顶鹤科普</a>
+                <a href="#project" class="font-medium hover:text-primary transition-colors py-2">实践项目</a>
+                <a href="#actions" class="font-medium hover:text-primary transition-colors py-2">保护行动</a>
+                <a href="#participate" class="font-medium hover:text-primary transition-colors py-2">公众参与</a>
+                <a href="#faq" class="font-medium hover:text-primary transition-colors py-2">智能问答</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区 -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/cd4d152905134b3fa65c68c1a8d01274~tplv-a9rns2rl98-image.image?rcl=20250818210403C1B9D6ED23AE3EDD8834&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1756127043&amp;x-signature=T2TK36AlC4I2NYtdaAQvlAsX0zM%3D" alt="盐城湿地自然景观" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark/50"></div>
+        </div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-bold text-white mb-6 leading-tight text-shadow-lg animate-fade-in">
+                盐城湿地保护<br>大学生社会实践项目
+            </h1>
+            <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 mb-8 max-w-3xl mx-auto text-shadow">
+                以丹顶鹤自然保护区为核心，探索湿地生态保护与可持续发展的青年实践
+            </p>
+            <a href="#overview" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium px-8 py-3 rounded-full transition-all transform hover:scale-105 shadow-lg">
+                了解项目 <i class="fa fa-arrow-down ml-2"></i>
+            </a>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#overview" class="text-white/80 hover:text-white">
+                <i class="fa fa-angle-double-down text-3xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 保护区概况 -->
+    <section id="overview" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">保护区概况</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <p class="text-lg mb-6 leading-relaxed">
+                        盐城丹顶鹤国家级自然保护区位于江苏省盐城市沿海，总面积约28.4万公顷，是中国首个滨海湿地类型的世界自然遗产（黄海湿地核心区）。这里拥有中国沿海面积最大、生态保存最完整的滩涂湿地，涵盖潮间带滩涂、沼泽湿地、河流湿地等多种类型。
+                    </p>
+                    <p class="text-lg mb-6 leading-relaxed">
+                        作为东亚-澳大利西亚候鸟迁徙路线上的关键枢纽，这里每年约有60%的野生丹顶鹤在此越冬（数量约1000-1200只），同时还栖息着麋鹿、黑脸琵鹭、东方白鹳等200多种鸟类及500多种海洋生物，被誉为"鸟类的天堂""湿地生物基因库"。
+                    </p>
+                    <div class="flex flex-wrap gap-4 mt-8">
+                        <div class="flex items-center bg-light px-4 py-2 rounded-lg">
+                            <i class="fa fa-map-marker text-primary mr-3 text-xl"></i>
+                            <span>江苏省盐城市沿海</span>
+                        </div>
+                        <div class="flex items-center bg-light px-4 py-2 rounded-lg">
+                            <i class="fa fa-area-chart text-primary mr-3 text-xl"></i>
+                            <span>面积约28.4万公顷</span>
+                        </div>
+                        <div class="flex items-center bg-light px-4 py-2 rounded-lg">
+                            <i class="fa fa-certificate text-primary mr-3 text-xl"></i>
+                            <span>世界自然遗产</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2 relative">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/b1ba15e6ec4d44fd9f82c1fac4dc46de~tplv-a9rns2rl98-image.image?rcl=2025081821055267A0B65F9DA6561060CC&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1756127153&amp;x-signature=C6bsUF0iaZ8C8TKUJi%2FqlBgyeLc%3D" alt="盐城湿地保护区景观" class="w-full h-auto rounded-lg shadow-xl">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-lg max-w-xs hidden md:block">
+                        <p class="text-sm text-gray-600"><i class="fa fa-info-circle text-primary mr-2"></i> 其独特的生态系统在调节气候、净化水质、抵御风暴潮等方面发挥着不可替代的作用。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 湿地生态系统构成 -->
+            <div class="mt-20">
+                <h3 class="text-2xl font-bold text-center mb-12">湿地生态系统构成</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-light rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa fa-water text-primary text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3">潮间带滩涂</h4>
+                        <p class="text-gray-600">位于海陆交界处，随潮汐变化交替暴露，是许多水鸟的重要觅食地和迁徙停歇点。</p>
+                    </div>
+                    <div class="bg-light rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa fa-tree text-primary text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3">沼泽湿地</h4>
+                        <p class="text-gray-600">以芦苇、碱蓬等植物为主，为丹顶鹤等鸟类提供隐蔽的栖息环境和丰富的食物资源。</p>
+                    </div>
+                    <div class="bg-light rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa fa-river text-primary text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3">河流湿地</h4>
+                        <p class="text-gray-600">连接内陆与海洋的重要通道，维持着湿地生态系统的水分循环和物质交换。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 丹顶鹤科普 -->
+    <section id="crane" class="py-20 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">丹顶鹤科普</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">丹顶鹤是国家一级保护动物，被列入《濒危野生动植物种国际贸易公约》（CITES）附录Ⅰ，全球野生种群数量仅约3000只，属濒危物种。</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-16 items-center mb-20">
+                <div class="relative">
+                    <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/f8f9673fab694515bf03c33e7cc25e4b~tplv-a9rns2rl98-image.image?rcl=20250818210818152C05E7EB7A83FA38A2&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1756127298&amp;x-signature=gk%2FXPEXeVDvOittm3NljAoDjhfM%3D" alt="丹顶鹤在湿地中栖息" class="w-full h-auto rounded-lg shadow-xl">
+                    <div class="absolute top-4 right-4 bg-accent text-white px-4 py-2 rounded-full text-sm font-medium">
+                        国家一级保护动物
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">生活习性</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                            <span>丹顶鹤为候鸟，每年10月至次年3月从东北繁殖地迁徙至盐城湿地越冬</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                            <span>依赖浅滩湿地觅食，主要以鱼、虾、水生植物种子为食</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                            <span>喜集群活动，鸣声洪亮，可达3公里外</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                            <span>寿命可达50-60年，具有强烈的家庭观念和领地意识</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-16 items-center mb-20">
+                <div class="order-2 md:order-1">
+                    <h3 class="text-2xl font-bold mb-6">保护现状</h3>
+                    <p class="mb-4">丹顶鹤的生存面临多种威胁，主要包括：</p>
+                    <ul class="space-y-4 mb-6">
+                        <li class="flex items-start">
+                            <i class="fa fa-exclamation-triangle text-amber-500 mt-1 mr-3"></i>
+                            <span>湿地退化和栖息地碎片化</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-exclamation-triangle text-amber-500 mt-1 mr-3"></i>
+                            <span>人类活动干扰，如围垦、渔业养殖</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-exclamation-triangle text-amber-500 mt-1 mr-3"></i>
+                            <span>气候变化导致的栖息地环境改变</span>
+                        </li>
+                    </ul>
+                    <p>盐城保护区通过建立核心保护区、开展生态修复，为丹顶鹤提供了稳定的越冬环境，是全球最重要的丹顶鹤越冬地之一。</p>
+                </div>
+                <div class="order-1 md:order-2">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/07910a799c2e4de2b38d99bdd85790c1~tplv-a9rns2rl98-image.image?rcl=20250818210947FCCFAC781D30170036F1&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1756127387&amp;x-signature=1Mz7U%2FhdNbFUPKnoFCcZti0wqQQ%3D" alt="丹顶鹤保护工作" class="w-full h-auto rounded-lg shadow-xl">
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="text-2xl font-bold text-center mb-10">与湿地的关系</h3>
+                <div class="bg-white rounded-xl p-8 shadow-lg max-w-4xl mx-auto">
+                    <p class="text-lg mb-6">丹顶鹤是湿地生态的"指示物种"——其数量变化直接反映湿地健康状况。湿地的浅水区、芦苇荡为其提供觅食、栖息、躲避天敌的场所，二者形成共生依存的生态关系。</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-cutlery text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">食物来源</h4>
+                                <p class="text-sm text-gray-600">湿地提供丰富的鱼类、甲壳类和植物种子</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-home text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">栖息环境</h4>
+                                <p class="text-sm text-gray-600">芦苇荡为繁殖和躲避天敌提供保护</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-route text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">迁徙停歇</h4>
+                                <p class="text-sm text-gray-600">作为迁徙路线上的关键栖息地</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-balance-scale text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">生态平衡</h4>
+                                <p class="text-sm text-gray-600">丹顶鹤的存在反映湿地生态系统的健康</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实践项目介绍 -->
+    <section id="project" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">实践项目介绍</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">本项目是大学生湿地保护社会实践行动，由东南大学学生团队发起，旨在通过实地调研与公益行动，助力盐城湿地保护。</p>
+            </div>
+            
+            <!-- 项目目的 -->
+            <div class="max-w-4xl mx-auto mb-16">
+                <h3 class="text-2xl font-bold mb-6 flex items-center">
+                    <span class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center mr-3">
+                        <i class="fa fa-bullseye"></i>
+                    </span>
+                    实践目的
+                </h3>
+                <div class="pl-13">
+                    <p class="text-lg">探究盐城湿地生态现状及丹顶鹤保护面临的挑战，搭建"科研-科普-行动"桥梁，提升公众保护意识。通过大学生的专业知识和行动力，为湿地保护注入新的活力，促进青年参与生态环境保护。</p>
+                </div>
+            </div>
+            
+            <!-- 实践过程时间线 -->
+            <div class="mb-20">
+                <h3 class="text-2xl font-bold text-center mb-12">实践过程</h3>
+                <div class="relative max-w-4xl mx-auto">
+                    <!-- 时间线中轴线 -->
+                    <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-1 bg-primary/20 transform md:-translate-x-1/2"></div>
+                    
+                    <!-- 阶段1 -->
+                    <div class="relative mb-12">
+                        <div class="flex flex-col md:flex-row items-center">
+                            <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-4 md:mt-0">
+                                <h4 class="text-xl font-semibold mb-2">前期调研</h4>
+                                <p class="text-gray-600">查阅保护区资料、设计调研方案，与保护区科研人员沟通，确定实践方向和方法，进行团队培训和物资准备。</p>
+                            </div>
+                            <div class="z-10 order-1 md:order-2">
+                                <div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center shadow-lg">1</div>
+                            </div>
+                            <div class="md:w-1/2 md:pl-12 order-3 hidden md:block">
+                                <span class="text-sm text-gray-500">2025年5月</span>
+                            </div>
+                        </div>
+                        <div class="md:hidden text-sm text-gray-500 mt-2 pl-14">2024年11月</div>
+                    </div>
+                    
+                    <!-- 阶段2 -->
+                    <div class="relative mb-12">
+                        <div class="flex flex-col md:flex-row items-center">
+                            <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-4 md:mt-0 hidden md:block">
+                                <span class="text-sm text-gray-500">2025年6月-2025年7月</span>
+                            </div>
+                            <div class="z-10 order-1 md:order-2">
+                                <div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center shadow-lg">2</div>
+                            </div>
+                            <div class="md:w-1/2 md:pl-12 order-3 mt-4 md:mt-0">
+                                <h4 class="text-xl font-semibold mb-2">实地实践</h4>
+                                <p class="text-gray-600">进入保护区外围区域考察、参与监测工作、走访周边社区，收集第一手数据和信息，开展实地保护行动。</p>
+                            </div>
+                        </div>
+                        <div class="md:hidden text-sm text-gray-500 mt-2 pl-14">2025年6月-2025年8月</div>
+                    </div>
+                    
+                    <!-- 阶段3 -->
+                    <div class="relative">
+                        <div class="flex flex-col md:flex-row items-center">
+                            <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-4 md:mt-0">
+                                <h4 class="text-xl font-semibold mb-2">成果转化</h4>
+                                <p class="text-gray-600">整理数据、制作科普材料、举办校园分享会，将实践成果转化为保护建议和科普资源，扩大项目影响力。</p>
+                            </div>
+                            <div class="z-10 order-1 md:order-2">
+                                <div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center shadow-lg">3</div>
+                            </div>
+                            <div class="md:w-1/2 md:pl-12 order-3 hidden md:block">
+                                <span class="text-sm text-gray-500">2025年8月</span>
+                            </div>
+                        </div>
+                        <div class="md:hidden text-sm text-gray-500 mt-2 pl-14">2025年8月</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 实践方法与成果 -->
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-light rounded-xl p-8 shadow-md">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fa fa-flask text-primary mr-3"></i>
+                        实践方法
+                    </h3>
+                    <p class="mb-4">采用"科学监测+社会调查"结合模式，包括：</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                            <span>丹顶鹤越冬行为观察（记录数量、活动范围）</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                            <span>湿地植被样方调查</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                            <span>周边居民保护意识问卷调查</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                            <span>访谈保护区科研人员</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                            <span>参与湿地保护实践活动</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-light rounded-xl p-8 shadow-md">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <i class="fa fa-trophy text-primary mr-3"></i>
+                        实践成果
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                            <span>形成《盐城丹顶鹤越冬栖息地现状调研报告》</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                            <span>制作科普手册、保护主题短视频</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                            <span>带动校内学生参与湿地保护倡议</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                            <span>为保护区提供青年视角的保护建议</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                            <span>培养大学生生态保护责任感</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 保护行动展示 -->
+    <section id="actions" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">保护行动展示</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">实践期间，团队围绕"调研-保护-宣传"开展系列行动，用实际行动为湿地保护贡献力量。</p>
+            </div>
+            
+            <!-- 行动展示卡片 -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+                    <img src="https://picsum.photos/id/1043/600/400" alt="生态调研行动" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">生态调研行动</h3>
+                        <p class="text-gray-600 text-sm">在保护区指导下，完成10个样方的湿地植被调查，记录芦苇、碱蓬等植物覆盖率；通过红外相机与目视观察，统计丹顶鹤日活动规律。</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+                    <img src="https://p3-search.byteimg.com/obj/labis/fca18f4bbe2df88b400b6dbab35deb5e" alt="实地保护行动" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">实地保护行动</h3>
+                        <p class="text-gray-600 text-sm">参与保护区组织的"湿地清洁日"，清理滩涂垃圾；协助搭建人工巢区，为丹顶鹤提供安全栖息点。</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/f91e86188b78432b9eb9231409234df3~tplv-a9rns2rl98-image.image?rcl=202508182113498B64E2483FA9F2B210E3&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1756127633&amp;x-signature=plcND4oRTaACk%2F6JPyJPnNTwaik%3D" alt="社区宣传行动" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">社区宣传行动</h3>
+                        <p class="text-gray-600 text-sm">在盐城中学举办"湿地保护科普会"，向中学生讲解"退渔还湿"的重要性；发放《丹顶鹤保护指南》。</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/8729b60aa1b942bdb4742f8441599a77~tplv-a9rns2rl98-image.image?rcl=20250818211237F718A004C0E9642992DE&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1756127562&amp;x-signature=3vLsnz%2B0N6SJL1NxaYdRg4KNqiI%3D" alt="校园分享行动" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">校园分享行动</h3>
+                        <p class="text-gray-600 text-sm">在学校举办"湿地之美"摄影展和保护经验分享会，展示实践成果，招募更多同学关注和参与湿地保护事业。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 数据发现与可视化 -->
+            <div class="bg-white rounded-xl p-8 shadow-lg">
+                <h3 class="text-2xl font-bold mb-8 text-center">调研数据发现</h3>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <p class="mb-6">调研显示，保护区核心区丹顶鹤数量稳定，但外围区域因养殖塘扩张，近5年栖息地减少约12%；80%受访居民支持湿地保护，但仅30%了解具体保护措施。</p>
+                        
+                        <div class="space-y-6 mt-8">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">居民支持湿地保护</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-4">
+                                    <div class="bg-primary h-4 rounded-full" style="width: 80%"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">了解具体保护措施的居民</span>
+                                    <span>30%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-4">
+                                    <div class="bg-primary h-4 rounded-full" style="width: 30%"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">外围区域栖息地减少（近5年）</span>
+                                    <span>12%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-4">
+                                    <div class="bg-amber-500 h-4 rounded-full" style="width: 12%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">丹顶鹤日活动规律</h4>
+                        <canvas id="activityChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 公众参与渠道 -->
+    <section id="participate" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">公众参与渠道</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">每个人都能成为湿地保护的参与者，你的每一份努力都能为丹顶鹤和湿地生态系统带来希望。</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-light rounded-xl p-8 shadow-md hover:shadow-lg transition-shadow relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-primary/10 rounded-full transform translate-x-10 -translate-y-10 group-hover:translate-x-8 -translate-y-8 transition-transform"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                            <i class="fa fa-users text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">志愿者招募</h3>
+                        <p class="text-gray-600 mb-6">保护区常年招募"湿地守护员"志愿者，主要参与：周末科普讲解（面向游客）、季节性滩涂垃圾清理、丹顶鹤越冬期辅助监测（需培训）。</p>
+                        <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-light rounded-xl p-8 shadow-md hover:shadow-lg transition-shadow relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-secondary/10 rounded-full transform translate-x-10 -translate-y-10 group-hover:translate-x-8 -translate-y-8 transition-transform"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mb-6">
+                            <i class="fa fa-hand-paper-o text-secondary text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">日常保护行动</h3>
+                        <p class="text-gray-600 mb-6">减少使用一次性塑料制品（降低湿地污染）；拒绝购买野生动物制品；通过社交平台分享湿地保护知识（带话题#守护盐城丹顶鹤#）。</p>
+                        <a href="#" class="inline-flex items-center text-secondary font-medium hover:underline">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-light rounded-xl p-8 shadow-md hover:shadow-lg transition-shadow relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-accent/10 rounded-full transform translate-x-10 -translate-y-10 group-hover:translate-x-8 -translate-y-8 transition-transform"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mb-6">
+                            <i class="fa fa-heart text-accent text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">支持与反馈</h3>
+                        <p class="text-gray-600 mb-6">可通过保护区官方渠道捐赠（用于湿地植被修复、监测设备更新）；若发现伤害鸟类、破坏湿地的行为，可拨打举报电话或发送邮件反馈。</p>
+                        <a href="#" class="inline-flex items-center text-accent font-medium hover:underline">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI问答功能 -->
+    <section id="faq" class="py-20 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">湿地保护智能问答</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">专为解答您关于盐城湿地与丹顶鹤的疑问设计，即时提供准确、通俗的回答。</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="p-6 border-b border-gray-100">
+                        <h3 class="text-xl font-bold mb-2">智能问答助手</h3>
+                        <p class="text-gray-600 text-sm">您可以询问关于保护区、丹顶鹤、湿地生态或实践项目的任何问题</p>
+                    </div>
+                    
+                    <div id="chat-container" class="h-80 overflow-y-auto p-6 space-y-6">
+                        <!-- 示例问题 -->
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                <i class="fa fa-robot text-gray-500"></i>
+                            </div>
+                            <div class="bg-gray-100 rounded-lg rounded-tl-none px-4 py-3 max-w-[80%]">
+                                <p>您好！我是湿地保护智能问答助手，有什么关于盐城湿地或丹顶鹤的问题可以问我哦~</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start justify-end">
+                            <div class="bg-primary text-white rounded-lg rounded-tr-none px-4 py-3 max-w-[80%]">
+                                <p>丹顶鹤为什么选择盐城越冬？</p>
+                            </div>
+                            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center ml-3 flex-shrink-0">
+                                <i class="fa fa-user"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                <i class="fa fa-robot text-gray-500"></i>
+                            </div>
+                            <div class="bg-gray-100 rounded-lg rounded-tl-none px-4 py-3 max-w-[80%]">
+                                <p>盐城湿地之所以成为丹顶鹤的重要越冬地，主要因为这里拥有广阔的滩涂湿地，能提供丰富的食物资源（如鱼虾、水生植物种子等）；气候温和，冬季不过于寒冷；同时，保护区的建立为其提供了相对安全的栖息环境，减少了人类活动的干扰。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 border-t border-gray-100">
+                        <form id="chat-form" class="flex">
+                            <input type="text" id="question-input" class="flex-1 px-4 py-3 border border-gray-300 rounded-l-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="请输入您的问题...">
+                            <button type="submit" class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-r-lg transition-colors">
+                                <i class="fa fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="mt-12 bg-white rounded-xl p-6 shadow-md">
+                    <h3 class="text-xl font-bold mb-4">常见问题</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <button class="faq-toggle w-full flex justify-between items-center text-left font-medium">
+                                <span>盐城丹顶鹤自然保护区的开放时间是什么时候？</span>
+                                <i class="fa fa-chevron-down text-sm transition-transform"></i>
+                            </button>
+                            <div class="faq-content hidden mt-2 text-gray-600">
+                                <p>保护区核心区不对普通游客开放，主要用于科学研究和保护。外围的科普区和观鸟区开放时间为每年9月至次年4月（丹顶鹤越冬期），每天8:30-17:00。5月至8月为闭园期，进行生态修复和准备工作。</p>
+                            </div>
+                        </div>
+                        <hr>
+                        <div>
+                            <button class="faq-toggle w-full flex justify-between items-center text-left font-medium">
+                                <span>大学生如何参与类似的湿地保护实践项目？</span>
+                                <i class="fa fa-chevron-down text-sm transition-transform"></i>
+                            </button>
+                            <div class="faq-content hidden mt-2 text-gray-600">
+                                <p>大学生可以通过以下途径参与：1）关注学校生态环境相关专业的实践项目招募；2）联系当地自然保护区的教育部门，了解志愿者项目；3）参与环保NGO组织的湿地保护活动；4）通过"全国大学生生态环境类创新创业大赛"等平台发起或加入相关项目。</p>
+                            </div>
+                        </div>
+                        <hr>
+                        <div>
+                            <button class="faq-toggle w-full flex justify-between items-center text-left font-medium">
+                                <span>丹顶鹤的寿命有多长？</span>
+                                <i class="fa fa-chevron-down text-sm transition-transform"></i>
+                            </button>
+                            <div class="faq-content hidden mt-2 text-gray-600">
+                                <p>在自然环境中，丹顶鹤的寿命通常为30-40年，在人工饲养条件下可以达到50-60年。丹顶鹤是一种长寿的鸟类，它们通常会形成稳定的配偶关系，并且对栖息地有较强的忠诚度。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fa fa-leaf text-secondary text-2xl"></i>
+                        <span class="text-xl font-bold">湿地守护者</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">大学生湿地保护社会实践项目，致力于盐城湿地生态保护与丹顶鹤栖息地维护。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-wechat text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-youtube-play text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#overview" class="text-gray-400 hover:text-white transition-colors">保护区概况</a></li>
+                        <li><a href="#crane" class="text-gray-400 hover:text-white transition-colors">丹顶鹤科普</a></li>
+                        <li><a href="#project" class="text-gray-400 hover:text-white transition-colors">实践项目</a></li>
+                        <li><a href="#actions" class="text-gray-400 hover:text-white transition-colors">保护行动</a></li>
+                        <li><a href="#participate" class="text-gray-400 hover:text-white transition-colors">公众参与</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">联系我们</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-secondary mt-1 mr-3"></i>
+                            <span class="text-gray-400">江苏省盐城市亭湖区盐城丹顶鹤国家级自然保护区</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone text-secondary mr-3"></i>
+                            <span class="text-gray-400">18705119513</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope text-secondary mr-3"></i>
+                            <span class="text-gray-400">1283515715@qq.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">订阅通讯</h4>
+                    <p class="text-gray-400 mb-4">订阅我们的电子通讯，获取最新的湿地保护资讯和活动信息。</p>
+                    <form class="flex">
+                        <input type="email" placeholder="您的邮箱地址" class="px-4 py-2 rounded-l-lg focus:outline-none text-gray-800 flex-1">
+                        <button type="submit" class="bg-secondary hover:bg-secondary/90 text-white px-4 py-2 rounded-r-lg transition-colors">
+                            <i class="fa fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>© 2025 盐城湿地保护大学生社会实践项目. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary hover:bg-primary/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all transform hover:scale-110 opacity-0 invisible">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow');
+                navbar.classList.remove('py-3');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2', 'shadow');
+            }
+        });
+        
+        // 返回顶部按钮
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.add('opacity-0', 'invisible');
+                backToTopButton.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 常见问题折叠面板
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+        
+        // 丹顶鹤活动规律图表
+        const ctx = document.getElementById('activityChart').getContext('2d');
+        const activityChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['5-7点', '7-9点', '9-11点', '11-13点', '13-15点', '15-17点', '17-19点'],
+                datasets: [{
+                    label: '活动频率',
+                    data: [30, 85, 60, 40, 55, 70, 45],
+                    backgroundColor: [
+                        'rgba(30, 136, 229, 0.6)',
+                        'rgba(30, 136, 229, 0.9)',
+                        'rgba(30, 136, 229, 0.7)',
+                        'rgba(30, 136, 229, 0.5)',
+                        'rgba(30, 136, 229, 0.6)',
+                        'rgba(30, 136, 229, 0.8)',
+                        'rgba(30, 136, 229, 0.5)'
+                    ],
+                    borderColor: [
+                        'rgba(30, 136, 229, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: '相对活动频率 (%)'
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `活动频率: ${context.raw}%`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        
+        // 智能问答功能
+        const chatForm = document.getElementById('chat-form');
+        const questionInput = document.getElementById('question-input');
+        const chatContainer = document.getElementById('chat-container');
+        
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const question = questionInput.value.trim();
+            if (!question) return;
+            
+            // 添加用户问题到聊天窗口
+            const userMessage = document.createElement('div');
+            userMessage.className = 'flex items-start justify-end';
+            userMessage.innerHTML = `
+                <div class="bg-primary text-white rounded-lg rounded-tr-none px-4 py-3 max-w-[80%]">
+                    <p>${question}</p>
+                </div>
+                <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center ml-3 flex-shrink-0">
+                    <i class="fa fa-user"></i>
+                </div>
+            `;
+            chatContainer.appendChild(userMessage);
+            
+            // 清空输入框
+            questionInput.value = '';
+            
+            // 滚动到底部
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            // 模拟AI回答
+            setTimeout(() => {
+                const aiResponses = [
+                    "感谢您的提问！根据我们的调研，盐城湿地目前面临的主要挑战包括栖息地碎片化和人类活动干扰。我们的实践团队正在通过社区宣传和科学监测来应对这些问题。",
+                    "丹顶鹤通常在每年10月底至11月初抵达盐城湿地越冬，次年3月中下旬开始北迁返回繁殖地。这个时间段也是观察丹顶鹤的最佳时期。",
+                    "湿地生态系统具有多种重要功能，包括蓄水调洪、净化水质、调节气候以及为众多动植物提供栖息地。保护湿地对维护生物多样性和生态平衡至关重要。",
+                    "我们的大学生实践团队主要通过三个方面参与保护：科学调研提供数据支持、社区宣传提高保护意识、直接参与湿地清洁和栖息地维护工作。",
+                    "普通人可以通过减少使用一次性塑料制品、支持可持续渔业、参与志愿者活动以及向身边人宣传湿地保护知识等方式为湿地保护贡献力量。"
+                ];
+                
+                const randomResponse = aiResponses[Math.floor(Math.random() * aiResponses.length)];
+                
+                const aiMessage = document.createElement('div');
+                aiMessage.className = 'flex items-start';
+                aiMessage.innerHTML = `
+                    <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                        <i class="fa fa-robot text-gray-500"></i>
+                    </div>
+                    <div class="bg-gray-100 rounded-lg rounded-tl-none px-4 py-3 max-w-[80%]">
+                        <p>${randomResponse}</p>
+                    </div>
+                `;
+                chatContainer.appendChild(aiMessage);
+                
+                // 滚动到底部
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 1000);
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+
+</body></html>
